@@ -196,24 +196,29 @@ html[data-hatch-target="tv"] #castBtn{display:none}
 /* ---------- Layout ---------- */
 .shell{display:flex; align-items:flex-start}
 .sidebar{
-  width:228px; flex-shrink:0; position:sticky; top:var(--header-h);
-  height:calc(100vh - var(--header-h)); overflow-y:auto; padding:10px 12px 24px;
+  width:252px; flex-shrink:0; position:sticky; top:var(--header-h);
+  height:calc(100vh - var(--header-h)); overflow-y:auto; overflow-x:hidden; padding:10px 14px 24px;
 }
 .nav-item{
-  display:flex; align-items:center; gap:20px; width:100%; padding:0 12px; height:42px;
+  display:flex; align-items:center; gap:14px; width:100%; padding:0 12px; height:42px;
   border:0; border-radius:10px; background:transparent; color:var(--text);
   font-size:14.5px; cursor:pointer; text-align:left;
 }
 .nav-item:hover{background:var(--surface)}
 .nav-item.active{background:var(--surface); font-weight:600}
 .nav-item svg{width:22px;height:22px;fill:currentColor;flex-shrink:0}
-.nav-item .cnt{margin-left:auto; font-size:12px; color:var(--text-2); font-weight:500}
+.nav-item>span:first-of-type{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.nav-item .cnt{margin-left:auto; font-size:12px; color:var(--text-2); font-weight:500; flex-shrink:0; padding-left:4px}
 .nav-sep{border:0; border-top:1px solid var(--line); margin:10px 0}
 .nav-head{font-size:15px; font-weight:600; padding:6px 12px 4px}
 .main{flex:1; min-width:0; padding:0 22px 90px}
 
 /* ---------- Chips ---------- */
-.chips{display:flex; flex-wrap:nowrap; gap:9px; padding:10px 0 12px; overflow-x:auto; scrollbar-width:none}
+.chips{
+  display:flex; flex-wrap:nowrap; gap:9px; padding:10px 46px 12px 2px; overflow-x:auto; scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);
+}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   border:1px solid var(--line); cursor:pointer; height:38px; padding:0 17px; border-radius:999px; flex-shrink:0;
@@ -221,7 +226,7 @@ html[data-hatch-target="tv"] #castBtn{display:none}
 }
 .chip:hover{background:var(--surface-2)}
 .chip.active{background:var(--chip-on); color:var(--chip-on-text); border-color:transparent}
-.chips.expanded{flex-wrap:wrap; overflow-x:visible}
+.chips.expanded{flex-wrap:wrap; overflow-x:visible; padding-right:2px; -webkit-mask-image:none; mask-image:none}
 .chip .c-n{opacity:.65; font-size:12px; margin-left:4px}
 
 /* ---------- Feed head ---------- */
@@ -249,12 +254,16 @@ html[data-hatch-target="tv"] #castBtn{display:none}
 }
 .thumb::before{
   content:""; position:absolute; inset:0;
-  background:radial-gradient(120% 130% at 18% 0%, hsl(var(--h,210) 68% 52% / .9), transparent 58%),
-             radial-gradient(120% 130% at 90% 110%, hsl(calc(var(--h,210) + 40) 58% 38% / .9), transparent 58%),
-             linear-gradient(160deg, hsl(var(--h,210) 48% 66%), hsl(var(--h,210) 42% 40%));
+  background:radial-gradient(120% 130% at 18% 0%, hsl(var(--h,210) 66% 46% / .9), transparent 58%),
+             radial-gradient(120% 130% at 90% 110%, hsl(calc(var(--h,210) + 40) 56% 32% / .9), transparent 58%),
+             linear-gradient(160deg, hsl(var(--h,210) 46% 52%), hsl(var(--h,210) 44% 33%));
 }
+/* প্রতিটা লোগো গাঢ় প্লেটের ওপরে বসে — হালকা গ্রেডিয়েন্টের ওপরে ফিকে
+   লোগো (যেমন গোলাপি থাম্বে Ekattor TV) আগের মতো হারিয়ে যায় না */
 .thumb img.logo{
-  position:relative; z-index:2; max-width:58%; max-height:62%; object-fit:contain;
+  position:relative; z-index:2; max-width:62%; max-height:66%; object-fit:contain;
+  background:rgba(7,7,16,.88); border:1px solid rgba(255,255,255,.16); border-radius:12px;
+  padding:9px 12px;
   filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));
 }
 .thumb img.poster{
@@ -278,16 +287,20 @@ html[data-hatch-target="tv"] #castBtn{display:none}
   text-shadow:0 2px 10px rgba(0,0,0,.55);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
+/* প্লে চিহ্ন থাম্বের কোণে ছোট ব্যাজে — মাঝখানের বড় বাটন চ্যানেলের
+   লোগো ঢেকে দিত, তাই সেটা সরিয়ে নিচে-বাম কোণে আনা হয়েছে */
 .thumb .play-veil{
-  position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center;
-  background:rgba(0,0,0,.45); opacity:0; transition:opacity .15s;
+  position:absolute; z-index:4; left:8px; bottom:8px; width:32px; height:32px;
+  display:flex; align-items:center; justify-content:center; border-radius:50%;
+  background:rgba(9,7,22,.82); border:1px solid rgba(255,255,255,.3);
+  transition:background .15s ease, border-color .15s ease;
 }
-.card:hover .play-veil,.card:focus-visible .play-veil{opacity:1}
-.play-veil span{
-  width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);
-  display:flex;align-items:center;justify-content:center;
+.play-veil span{display:flex; align-items:center; justify-content:center}
+.play-veil svg{width:15px; height:15px; fill:#fff; margin-left:2px}
+.card:hover .play-veil,.card:focus-visible .play-veil,.tg-card:hover .play-veil,.tg-card:focus-visible .play-veil{
+  background:linear-gradient(135deg,#7c3aed,#a855f7); border-color:transparent;
 }
-.play-veil svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.thumb .play-veil ~ .badge-dur{left:48px}
 .badge-live{
   position:absolute; z-index:4; left:10px; top:10px; background:var(--red); color:#fff;
   font-size:12.5px; font-weight:800; letter-spacing:.6px; padding:4px 9px; border-radius:6px;
@@ -413,8 +426,8 @@ html[data-hatch-target="tv"] #castBtn{display:none}
   background:var(--thumb-bg); display:flex; align-items:center; justify-content:center;
 }
 .up-thumb::before{content:""; position:absolute; inset:0;
-  background:radial-gradient(120% 130% at 18% 0%, hsl(var(--h,210) 68% 52% / .9), transparent 58%), linear-gradient(160deg, hsl(var(--h,210) 48% 66%), hsl(var(--h,210) 42% 40%));}
-.up-thumb img{position:relative; z-index:2; max-width:56%; max-height:60%; object-fit:contain}
+  background:radial-gradient(120% 130% at 18% 0%, hsl(var(--h,210) 66% 46% / .9), transparent 58%), linear-gradient(160deg, hsl(var(--h,210) 46% 52%), hsl(var(--h,210) 44% 33%));}
+.up-thumb img{position:relative; z-index:2; max-width:60%; max-height:64%; object-fit:contain; background:rgba(7,7,16,.88); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:5px 7px}
 .up-thumb .initial{position:relative; z-index:2; color:#fff; font-weight:900; font-size:26px}
 .up-txt{min-width:0}
 .up-name{font-size:14px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
@@ -676,7 +689,8 @@ html[data-hatch-target="tv"] .sec-head{display:none}
 /* ---------- LIVE hero card (ফিডের একদম ওপরে, আসল লাইভ ইভেন্ট) ---------- */
 .hero{
   position:relative; overflow:hidden; border-radius:24px; margin:16px 0 4px;
-  padding:22px 20px 16px; color:#fff; border:1px solid #372a63;
+  display:flex; align-items:center; gap:28px;
+  padding:20px 22px; color:#fff; border:1px solid #372a63;
   background:
     radial-gradient(90% 150% at 10% -20%, rgba(168,85,247,.5), transparent 55%),
     radial-gradient(80% 130% at 90% -10%, rgba(124,58,237,.45), transparent 55%),
@@ -689,29 +703,37 @@ html[data-hatch-target="tv"] .sec-head{display:none}
   font-size:12.5px; font-weight:800; letter-spacing:1.2px; padding:5px 12px; border-radius:8px;
 }
 .hero-live i{width:7px; height:7px; border-radius:50%; background:#fff; display:block; animation:pulse 1.6s infinite}
+.hero-main{flex:1 1 auto; min-width:0}
 .hero-title{
-  font-size:clamp(25px,5.6vw,36px); font-weight:900; line-height:1.16; letter-spacing:-.4px;
-  margin:14px 0 7px; max-width:640px;
+  font-size:clamp(26px,5.6vw,38px); font-weight:900; line-height:1.16; letter-spacing:-.4px;
+  margin:12px 0 6px; max-width:560px;
 }
-.hero-sub{color:#cfc9e8; font-size:14px; margin:0; line-height:1.5}
-.hero-vs{display:flex; align-items:flex-start; justify-content:center; gap:18px; margin:20px 0 4px}
-.hero-team{display:flex; flex-direction:column; align-items:center; gap:8px; width:104px; min-width:0}
+.hero-sub{color:#cfc9e8; font-size:14px; margin:0; line-height:1.5; max-width:520px}
+.hero-vs{display:flex; align-items:flex-start; justify-content:center; gap:18px; margin:0; flex-shrink:0}
+.hero-team{display:flex; flex-direction:column; align-items:center; gap:9px; width:112px; min-width:0}
 .hero-team .ht-logo{
-  width:64px; height:64px; border-radius:16px; background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.16);
+  width:76px; height:76px; border-radius:50%;
+  background:radial-gradient(circle at 32% 26%, hsl(var(--th,265) 88% 64%), hsl(var(--th,265) 74% 38%));
+  border:2px solid rgba(255,255,255,.42);
+  box-shadow:0 10px 22px rgba(0,0,0,.42), inset 0 -8px 16px rgba(0,0,0,.22);
   display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;
 }
-.hero-team .ht-logo.wide{width:104px; height:64px}
+.hero-team:has(> .ht-logo.wide){width:124px}
+.hero-team .ht-logo.wide{
+  width:120px; height:76px; border-radius:16px;
+  background:rgba(7,7,16,.72); border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 22px rgba(0,0,0,.35);
+}
 .hero-team .ht-logo img{max-width:84%; max-height:84%; object-fit:contain}
-.hero-team .ht-logo span{font-size:26px; font-weight:900; color:#fff}
+.hero-team .ht-logo span{font-size:34px; font-weight:900; color:#fff; line-height:1; text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .hero-team .ht-name{
   font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase;
   text-align:center; line-height:1.35; color:#efeaff;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
-.hero-vs-x{font-size:17px; font-weight:800; color:#b7aede; padding-top:22px; flex-shrink:0}
+.hero-vs-x{font-size:17px; font-weight:800; color:#b7aede; padding-top:27px; flex-shrink:0}
 .hero-watch{
-  display:flex; align-items:center; gap:9px; margin:12px auto 0; height:47px; padding:0 28px;
+  display:flex; align-items:center; gap:9px; margin:15px 0 0; height:47px; padding:0 28px;
   border:0; border-radius:999px; cursor:pointer; color:#fff; font-size:16px; font-weight:800;
   background:linear-gradient(135deg,#7c3aed,#a855f7); box-shadow:0 10px 24px rgba(147,51,234,.5);
 }
@@ -757,10 +779,13 @@ html[data-hatch-target="tv"] .sec-head{display:none}
 /* ---------- Responsive: mobile (design 22) ---------- */
 @media (max-width:640px){
   :root{--header-h:84px}
-  .topbar{gap:6px; padding:0 12px; margin:8px 8px 0; top:8px; height:60px; border-radius:20px}
-  .brand-name{font-size:17px}
-  .brand-badge{width:36px; height:36px}
-  .brand-badge svg{width:17px; height:17px}
+  .topbar{gap:4px; padding:0 10px; margin:8px 8px 0; top:8px; height:60px; border-radius:20px}
+  .topbar .icon-btn{width:36px; height:36px; min-width:36px}
+  .brand{gap:8px; padding:6px 2px}
+  .brand-name{font-size:16px}
+  .brand-badge{width:32px; height:32px}
+  .brand-badge svg{width:15px; height:15px}
+  .avatar{width:34px; height:34px; font-size:14px}
   .install-btn .ib-txt{display:none}
   .install-btn{padding:0 11px}
   .brand-sup{display:none}
@@ -775,8 +800,9 @@ html[data-hatch-target="tv"] .sec-head{display:none}
     height:100dvh; padding-top:14px; display:none;
     box-shadow:0 0 40px rgba(0,0,0,.3);
   }
-  .sidebar.open{display:block}
-  .sidebar .nav-item{flex-direction:row; gap:20px; height:46px; font-size:15px; justify-content:flex-start; text-align:left; padding:0 12px}
+  .sidebar.open{display:block; animation:drawerIn .18s ease}
+  @keyframes drawerIn{from{transform:translateX(-18px); opacity:.35}to{transform:none; opacity:1}}
+  .sidebar .nav-item{flex-direction:row; gap:14px; height:46px; font-size:15px; justify-content:flex-start; text-align:left; padding:0 12px}
   .sidebar .nav-item .cnt{display:block}
   .sidebar .nav-head{display:block}
   .sidebar .nav-note{display:block}
@@ -791,6 +817,8 @@ html[data-hatch-target="tv"] .sec-head{display:none}
   .badge-live{left:8px; top:8px; font-size:11px; padding:3px 7px; border-radius:6px}
   .badge-cat,.badge-srv{right:6px; bottom:6px; font-size:10.5px; padding:2px 6px}
   .badge-dur{left:8px; bottom:8px; font-size:11px; padding:3px 6px}
+  .thumb .play-veil{left:6px; bottom:6px; width:28px; height:28px}
+  .thumb .play-veil ~ .badge-dur{left:42px}
   .badge-fav{right:6px; top:6px; width:26px; height:26px}
   .badge-fav svg{width:14px; height:14px}
   .card-meta{gap:6px; padding:8px 2px 0; min-width:0}
@@ -799,11 +827,15 @@ html[data-hatch-target="tv"] .sec-head{display:none}
   .card-sub{font-size:12px; margin-top:2px}
   .dots-btn{display:flex; width:30px; height:30px; margin-right:-6px}
   .dots-btn svg{width:18px; height:18px}
-  .hero{padding:18px 14px 16px; border-radius:20px; margin-top:12px}
-  .hero-team{width:88px}
-  .hero-team .ht-logo{width:54px; height:54px; border-radius:14px}
-  .hero-team .ht-logo.wide{width:88px; height:54px}
-  .hero-vs-x{padding-top:18px}
+  .hero{padding:16px; border-radius:20px; margin-top:12px; flex-direction:column; align-items:stretch; gap:14px}
+  .hero-main{display:flex; flex-direction:column; align-items:flex-start}
+  .hero-vs{justify-content:center}
+  .hero-team{width:94px}
+  .hero-team .ht-logo{width:64px; height:64px}
+  .hero-team .ht-logo span{font-size:29px}
+  .hero-team .ht-logo.wide{width:106px; height:64px}
+  .hero-vs-x{padding-top:22px}
+  .hero-watch{align-self:stretch; justify-content:center; margin-top:14px}
   .sec-head{margin-top:12px}
   .sec-head h2{font-size:18px}
   .feed-title{font-size:18px}
@@ -812,7 +844,6 @@ html[data-hatch-target="tv"] .sec-head{display:none}
   .live-sec-head{margin-bottom:8px}
   .live-sec-head h2{font-size:17px}
   #liveSection{margin-bottom:22px}
-  #menuBtn{display:none}
   .live-pill{display:none}
   #castBtn{display:none}
   .top-actions{gap:2px}
@@ -825,7 +856,7 @@ html[data-hatch-target="tv"] .sec-head{display:none}
 @media (prefers-reduced-motion: reduce){
   .live-dot{animation:none}
   .sidebar{transition:none}
-  .card,.view-in,.watch.open,.panel.open,.skel .sk-thumb,.tg-spinner,.update-banner.show{animation:none}
+  .card,.view-in,.watch.open,.panel.open,.skel .sk-thumb,.tg-spinner,.update-banner.show,.sidebar.open{animation:none}
   .chip,.tg-pill,.tg-card,.pill-btn,.nav-item,.tg-controls{transition:none}
 }
 
@@ -873,7 +904,7 @@ html[data-hatch-target="tv"] .card-ava{width:28px;height:28px;font-size:12px}
 html[data-hatch-target="tv"] .card-name{font-size:13.5px; -webkit-line-clamp:1}
 html[data-hatch-target="tv"] .card-sub{font-size:11.5px; margin-top:1px}
 html[data-hatch-target="tv"] .thumb .initial{font-size:38px}
-html[data-hatch-target="tv"] .chips{flex-wrap:nowrap; overflow:hidden; padding:6px 0 8px}
+html[data-hatch-target="tv"] .chips{flex-wrap:nowrap; overflow:hidden; padding:6px 0 8px; -webkit-mask-image:none; mask-image:none}
 html[data-hatch-target="tv"] .chips .chip:nth-child(n+8){display:none}
 html[data-hatch-target="tv"] .chip{height:30px; min-height:30px; font-size:12.5px}
 html[data-hatch-target="tv"] .feed-head{margin-bottom:8px}
@@ -889,6 +920,9 @@ html[data-hatch-target="tv"] .card-sub{display:-webkit-box !important; -webkit-l
 html[data-hatch-target="tv"] .dots-btn{width:26px; height:26px; min-height:26px}
 html[data-hatch-target="tv"] .dots-btn svg{width:15px; height:15px}
 html[data-hatch-target="tv"] .badge-dur{font-size:11px; left:6px; bottom:6px; padding:2px 6px}
+html[data-hatch-target="tv"] .thumb .play-veil{left:6px; bottom:6px; width:26px; height:26px}
+html[data-hatch-target="tv"] .thumb .play-veil svg{width:12px; height:12px}
+html[data-hatch-target="tv"] .thumb .play-veil ~ .badge-dur{left:38px}
 html[data-hatch-target="tv"] .badge-live{left:6px; top:6px; font-size:11px; padding:2px 6px}
 html[data-hatch-target="tv"] :focus-visible{outline:4px solid var(--focus); outline-offset:3px}
 html[data-hatch-target="tv"] .watch-grid{grid-template-columns:minmax(0,1fr) 300px}
@@ -947,13 +981,15 @@ html[data-hatch-target="tv"] .watch{height:100%; overflow:hidden}
     <section id="feedView">
       <div id="heroSection" hidden>
         <div class="hero">
-          <span class="hero-live"><i></i>LIVE</span>
-          <h2 class="hero-title" id="heroTitle"></h2>
-          <p class="hero-sub" id="heroSub"></p>
+          <div class="hero-main">
+            <span class="hero-live"><i></i>LIVE</span>
+            <h2 class="hero-title" id="heroTitle"></h2>
+            <p class="hero-sub" id="heroSub"></p>
+            <button class="hero-watch" id="heroWatch">
+              <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>Watch Now
+            </button>
+          </div>
           <div class="hero-vs" id="heroVs"></div>
-          <button class="hero-watch" id="heroWatch">
-            <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>Watch Now
-          </button>
         </div>
       </div>
       <div class="sec-head">
@@ -1085,7 +1121,7 @@ html[data-hatch-target="tv"] .watch{height:100%; overflow:hidden}
         <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEc0lEQVR4nO3bSXIbSRREwQSt739l9EJGGiFhqCGzcgj3A5BYxMMvgNKtDOZeyr33a6CdWym33q/ht64vxtgppW8Ul/9io+edq2O47JcZPntcFULzX2L4nNE6hGY/3PCpqVUI1X+o4dNS7RC+av4w46e12hurUpPh00ONa3D6Ahg/vdTY3qkAjJ/ezm7wcADGzyjObPFQAMbPaI5ucncAxs+ojmxzVwDGz+j2bnRzAMbPLPZsdVMAxs9stm72YwDGz6y2bLfqP4WA2bwNwLs/s/u04ZcBGD+reLdlj0BEexqAd39W82rTLgDR/gnAuz+rerZtF4BoDwF492d1f2/cBSDaTwDe/Unxe+suANEEQLSvUjz+kOd78y4A0QRANAEQTQBEu/kATDIXgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCeuftfoikE8Mr9LoQAAvhEBEsTwBauwbIEsIcIliOAvVyDpQjgKCEsQQBniWBqAqjBNZiWAGoSwXQEUJtrMBUBtCKCKQigJddgeAK4ghCGJYAriWA4AriaazAUAfQigiEIoCfXoDsBjEAI3QhgJCK4nABG4xpcSgCjEsElBDAy16A5AcxABM0IYBauQRMCmI0QqhLArERQhQBm5hqcJoAViOAwAazCNThEAKsRwi4CWJUINhHAylyDjwSQQAQvCSCFa/CUANKI4IEAErkGPwSQTAgCoERHIAD+CL0GAuBRWAQC4F9B1+C/3i+AAd1uvV/BZVwAHgWNvxQXgG9hw/8mgHShw//mEShZ+PhLcQEyGf4PFyCN8T9wAVIY/lMCWJ3hv+URaGXG/5ELsCLD30wAKzH83TwCrcL4D3EBZmf4p7gAMzP+01yAGRl+NQKYieFX5xFoFsbfhAswOsNvSgCjMvxLeAQakfFfxgUYieFfzgUYhfF34QL0ZvhdCaAXwx+CR6AejH8YLsCVDH84AriC4Q/LI1Brxj80F6AVw5+CC9CC8U/DBajJ8KcjgBoMf1oegc4y/qm5AEcZ/hIEsJfhL8Uj0B7GvxwXYAvDX5YL8InxL80FeMXwI7gAzxh/DAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAET7upXi//8R6VbKzQUgmgCIJgCiCYBoX6X8+TDQ+4XAlb437wIQTQBE+wnAYxApfm/dBSDaQwCuAKv7e+MuANH+CcAVYFXPtu0CEO1pAK4Aq3m1aReAaC8DcAVYxbstv70AImB2nzbsEYhoHwNwBZjVlu1uugAiYDZbN7v5EUgEzGLPVnd9BhABo9u70d0fgkXAqI5s89C3QCJgNEc3efhrUBEwijNbPPV3ABHQ29kNnv5DmAjopcb2qo73Xsq95s+DZ2q+6Vb9pxCuAa3V3lizwboG1NTqzbX5O7YQOKP1U8VljyxCYI+rHqcvf2YXAu9c/Tmy64dWMVBK3y9PhvvWRhRrG+2bwv8BZr3pc/VlkV8AAAAASUVORK5CYII=" alt="RAHMAN TV অ্যাপ আইকন" />
         <div>
           <p class="ac-name">RAHMAN TV</p>
-          <p class="ac-sub">সংস্করণ <b id="appVerTxt">2.5</b> • লাইভ টিভি, মুভি ও বাংলা নাটক<br/><span id="installStateTxt">এই ব্রাউজারে চলছে — ইনস্টল করলে হোম স্ক্রিন থেকে এক ট্যাপে খুলবে।</span></p>
+          <p class="ac-sub">সংস্করণ <b id="appVerTxt">2.6</b> • লাইভ টিভি, মুভি ও বাংলা নাটক<br/><span id="installStateTxt">এই ব্রাউজারে চলছে — ইনস্টল করলে হোম স্ক্রিন থেকে এক ট্যাপে খুলবে।</span></p>
         </div>
         <div class="ac-actions">
           <button class="pill-btn primary" id="panelInstallBtn">
@@ -1560,7 +1596,7 @@ function renderHero(){
   if(parts.length === 2){
     vs.innerHTML = [0,1].map(function(i){
       var t = parts[i].trim();
-      return '<span class="hero-team"><span class="ht-logo"><span>' + esc(t.charAt(0).toUpperCase() || "•") + '</span></span>'
+      return '<span class="hero-team"><span class="ht-logo" style="--th:' + hue(t) + '"><span>' + esc(t.charAt(0).toUpperCase() || "•") + '</span></span>'
         + '<span class="ht-name">' + esc(t) + '</span></span>';
     }).join('<span class="hero-vs-x">VS</span>');
   } else if(it.logo){
@@ -2513,9 +2549,11 @@ document.getElementById("castBtn").addEventListener("click", function(){
 });
 
 /* ---------- অ্যাপ ইনস্টল ও আপডেট (PWA) ---------- */
-var APP_VERSION = "2.5";
-var APK_VERSION = "2.2.7"; // Android APK version (bump with versionName in app/build.gradle)
-var SW_TAG = "rtv-v7";
+var APP_VERSION = "2.6";
+var APK_VERSION = "2.2.8"; // Android APK version (bump with versionName in app/build.gradle)
+var SW_TAG = "rtv-v8";
+var appVerEl = document.getElementById("appVerTxt");
+if(appVerEl) appVerEl.textContent = APP_VERSION;
 var PROMPT_METHOD = "prompt";
 var appPanel = document.getElementById("appPanel");
 var deferredPrompt = null;
@@ -2703,7 +2741,7 @@ try{
 
 /* সার্ভিস ওয়ার্কার: অফলাইন শেল + নতুন সংস্করণ এলে নিজে জানানো */
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-  navigator.serviceWorker.register("data:application/javascript;base64,LyogUkFITUFOIFRWIOKAlCBTZXJ2aWNlIFdvcmtlcgogICDgpoXgpqvgprLgpr7gpofgpqgg4Ka24KeH4KayIOCmleCnjeCmr+CmvuCmtiArIOCmqOCnh+Cmn+Cmk+Cmr+CmvOCmvuCmsOCnjeCmlS3gpqvgpr7gprDgp43gprjgp43gpp8g4KaG4Kaq4Kah4KeH4KafIOCmleCnjOCmtuCmsuClpAogICDgpprgp43gpq/gpr7gpqjgp4fgprIv4Kat4Ka/4Kah4Ka/4KaTIOCmuOCnjeCmn+CnjeCmsOCmv+CmriDgppXgppbgpqjgp4sg4KaV4KeN4Kav4Ka+4Ka2IOCmueCmr+CmvCDgpqjgpr4g4oCUIOCmuOCnh+Cml+CngeCmsuCniyDgprjgpqzgprjgpq7gpq/gprwg4Kay4Ka+4KaH4KatIOCmhuCmuOCnh+ClpCAqLwp2YXIgVkVSU0lPTiA9ICJydHYtdjciOwp2YXIgQ09SRSA9IFsKICAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgIi4vaWNvbi0xOTIucG5nIiwKICAiLi9pY29uLTUxMi5wbmciLAogICIuL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgIi4vYXBwbGUtdG91Y2gtaWNvbi5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBWRVJTSU9OID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CgogIC8qIOCmuOCnjeCmn+CnjeCmsOCmv+Cmri/gpq3gpr/gpqHgpr/gppMv4Kas4Ka+4KaH4Kaw4KeH4KawIOCmleCmqOCmn+Cnh+CmqOCnjeCmnzog4KaV4KeN4Kav4Ka+4Ka2IOCmqOCmr+CmvCwg4Ka44Kaw4Ka+4Ka44Kaw4Ka/IOCmqOCnh+Cmn+Cmk+Cmr+CmvOCmvuCmsOCnjeCmlSAqLwogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwogIGlmICgvXC4obTN1OHxtcGR8bXA0fG1rdnx0c3xhYWN8a2V5KSgkfFw/KS9pLnRlc3QodXJsLnBhdGhuYW1lKSkgcmV0dXJuOwoKICAvKiB2ZXJzaW9uLmpzb246IOCmuOCmrOCmuOCmruCmr+CmvCDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4Kal4KeH4KaV4KeHIOKAlCDgpobgpqrgpqHgp4fgpp8g4Kaa4KeH4KaV4KeH4KawIOCmnOCmqOCnjeCmryAqLwogIGlmICgvdmVyc2lvblwuanNvbiQvLnRlc3QodXJsLnBhdGhuYW1lKSkgewogICAgZXZlbnQucmVzcG9uZFdpdGgoZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpOwogICAgfSkpOwogICAgcmV0dXJuOwogIH0KCiAgLyog4Kaq4KeH4KacIChIVE1MKTogbmV0d29yay1maXJzdCDigJQg4Kao4Kak4KeB4KaoIOCmuOCmguCmuOCnjeCmleCmsOCmoyDgpqXgpr7gppXgprLgp4cg4Ka44KeH4Kaf4Ka+4KaHIOCmhuCmuOCmrOCnhyAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIiB8fCAvXC5odG1sPyQvLnRlc3QodXJsLnBhdGhuYW1lKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoIi8iKSkgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiDgpqzgpr7gppXgpr8g4KaF4KeN4Kav4Ka+4Ka44KeH4KafOiBzdGFsZS13aGlsZS1yZXZhbGlkYXRlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwoKLyog4Kaq4KeH4KacIOCmpeCnh+CmleCnhyAi4KaP4KaW4Kao4KaHIOCmhuCmquCmoeCnh+CmnyIg4Kaq4KeH4Kay4KeHIOCmheCmquCnh+CmleCnjeCmt+CmruCmvuCmoyDgppPgpq/gprzgpr7gprDgp43gppXgpr7gprAg4Ka44KaV4KeN4Kaw4Ka/4Kav4Ka8IOCmleCmsOCmviAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7Cn0pOwo=", { scope:"assets/" }).then(function(reg){
+  navigator.serviceWorker.register("data:application/javascript;base64,LyogUkFITUFOIFRWIOKAlCBTZXJ2aWNlIFdvcmtlcgogICDgpoXgpqvgprLgpr7gpofgpqgg4Ka24KeH4KayIOCmleCnjeCmr+CmvuCmtiArIOCmqOCnh+Cmn+Cmk+Cmr+CmvOCmvuCmsOCnjeCmlS3gpqvgpr7gprDgp43gprjgp43gpp8g4KaG4Kaq4Kah4KeH4KafIOCmleCnjOCmtuCmsuClpAogICDgpprgp43gpq/gpr7gpqjgp4fgprIv4Kat4Ka/4Kah4Ka/4KaTIOCmuOCnjeCmn+CnjeCmsOCmv+CmriDgppXgppbgpqjgp4sg4KaV4KeN4Kav4Ka+4Ka2IOCmueCmr+CmvCDgpqjgpr4g4oCUIOCmuOCnh+Cml+CngeCmsuCniyDgprjgpqzgprjgpq7gpq/gprwg4Kay4Ka+4KaH4KatIOCmhuCmuOCnh+ClpCAqLwp2YXIgVkVSU0lPTiA9ICJydHYtdjgiOwp2YXIgQ09SRSA9IFsKICAiLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCIsCiAgIi4vaWNvbi0xOTIucG5nIiwKICAiLi9pY29uLTUxMi5wbmciLAogICIuL2ljb24tbWFza2FibGUtNTEyLnBuZyIsCiAgIi4vYXBwbGUtdG91Y2gtaWNvbi5wbmciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBWRVJTSU9OID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoayk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5jbGllbnRzLmNsYWltKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImZldGNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybCA9IG5ldyBVUkwocmVxLnVybCk7CgogIC8qIOCmuOCnjeCmn+CnjeCmsOCmv+Cmri/gpq3gpr/gpqHgpr/gppMv4Kas4Ka+4KaH4Kaw4KeH4KawIOCmleCmqOCmn+Cnh+CmqOCnjeCmnzog4KaV4KeN4Kav4Ka+4Ka2IOCmqOCmr+CmvCwg4Ka44Kaw4Ka+4Ka44Kaw4Ka/IOCmqOCnh+Cmn+Cmk+Cmr+CmvOCmvuCmsOCnjeCmlSAqLwogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwogIGlmICgvXC4obTN1OHxtcGR8bXA0fG1rdnx0c3xhYWN8a2V5KSgkfFw/KS9pLnRlc3QodXJsLnBhdGhuYW1lKSkgcmV0dXJuOwoKICAvKiB2ZXJzaW9uLmpzb246IOCmuOCmrOCmuOCmruCmr+CmvCDgpqjgp4fgpp/gppPgpq/gprzgpr7gprDgp43gppUg4Kal4KeH4KaV4KeHIOKAlCDgpobgpqrgpqHgp4fgpp8g4Kaa4KeH4KaV4KeH4KawIOCmnOCmqOCnjeCmryAqLwogIGlmICgvdmVyc2lvblwuanNvbiQvLnRlc3QodXJsLnBhdGhuYW1lKSkgewogICAgZXZlbnQucmVzcG9uZFdpdGgoZmV0Y2gocmVxLCB7IGNhY2hlOiAibm8tc3RvcmUiIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpOwogICAgfSkpOwogICAgcmV0dXJuOwogIH0KCiAgLyog4Kaq4KeH4KacIChIVE1MKTogbmV0d29yay1maXJzdCDigJQg4Kao4Kak4KeB4KaoIOCmuOCmguCmuOCnjeCmleCmsOCmoyDgpqXgpr7gppXgprLgp4cg4Ka44KeH4Kaf4Ka+4KaHIOCmhuCmuOCmrOCnhyAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIiB8fCAvXC5odG1sPyQvLnRlc3QodXJsLnBhdGhuYW1lKSB8fCB1cmwucGF0aG5hbWUuZW5kc1dpdGgoIi8iKSkgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICAvKiDgpqzgpr7gppXgpr8g4KaF4KeN4Kav4Ka+4Ka44KeH4KafOiBzdGFsZS13aGlsZS1yZXZhbGlkYXRlICovCiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgdmFyIG5ldCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihWRVJTSU9OKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gaGl0OyB9KTsKICAgICAgcmV0dXJuIGhpdCB8fCBuZXQ7CiAgICB9KQogICk7Cn0pOwoKLyog4Kaq4KeH4KacIOCmpeCnh+CmleCnhyAi4KaP4KaW4Kao4KaHIOCmhuCmquCmoeCnh+CmnyIg4Kaq4KeH4Kay4KeHIOCmheCmquCnh+CmleCnjeCmt+CmruCmvuCmoyDgppPgpq/gprzgpr7gprDgp43gppXgpr7gprAg4Ka44KaV4KeN4Kaw4Ka/4Kav4Ka8IOCmleCmsOCmviAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoIm1lc3NhZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQuZGF0YSAmJiBldmVudC5kYXRhLnR5cGUgPT09ICJTS0lQX1dBSVRJTkciKSBzZWxmLnNraXBXYWl0aW5nKCk7Cn0pOwo=", { scope:"assets/" }).then(function(reg){
     swReg = reg;
     if(reg.waiting && navigator.serviceWorker.controller) onUpdateReady();
     reg.addEventListener("updatefound", function(){
